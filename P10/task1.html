@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Grades Table</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      margin: 20px auto;
+      width: 60%;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: lightgray;
+    }
+    .highlight {
+      background-color: lightgreen;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Student Grades</h2>
+  <p id="loading" style="text-align:center;">Loading data...</p>
+  <table id="studentTable" style="display:none;">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const students = [
+      { name: "Rahul", marks: 95 },
+      { name: "Sneha", marks: 88 },
+      { name: "Aman", marks: 92 },
+      { name: "Priya", marks: 76 }
+    ];
+
+    function addGrades() {
+      students.forEach(s => {
+        if (s.marks >= 90) s.grade = "A";
+        else if (s.marks >= 75) s.grade = "B";
+        else s.grade = "C";
+      });
+    }
+
+    function displayTable() {
+      const table = document.querySelector("#studentTable");
+      const body = table.querySelector("tbody");
+      body.innerHTML = "";
+      students.forEach(s => {
+        const row = document.createElement("tr");
+        if (s.marks > 90) row.classList.add("highlight");
+        row.innerHTML = `<td>${s.name}</td><td>${s.marks}</td><td>${s.grade}</td>`;
+        body.appendChild(row);
+      });
+      document.getElementById("loading").style.display = "none";
+      table.style.display = "table";
+    }
+
+    function fetchStudents() {
+      document.getElementById("loading").textContent = "Fetching data...";
+      setTimeout(() => {
+        addGrades();
+        displayTable();
+      }, 2000);
+    }
+
+    fetchStudents();
+  </script>
+</body>
+</html>

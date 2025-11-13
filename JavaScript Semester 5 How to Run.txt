@@ -1,0 +1,3 @@
+JavaScript Semester 5
+
+Open index.html to run!
